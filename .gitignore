@@ -8,11 +8,15 @@ backend/node_modules/
 .env.*.local
 backend/.env
 
-# Logs
+# Logs & caches
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+coverage/
+__pycache__/
+*.pyc
+.venv/
 
 # OS metadata
 .DS_Store
@@ -22,3 +26,14 @@ Thumbs.db
 backend/uploads/qr/*.png
 dist/
 build/
+
+# Testing, backups & local academic submissions (kept locally, excluded from GitHub)
+.playwright-mcp/
+_cleanup_review/
+backups/
+reports/final-submissions/
+Prikshit_Sharma_*
+Hungry_Helm_Evidence_Index.pdf
+Hungry_Helm_Phase2_Evidence/
+docs/phase2/
+evidence/lab08_thh/

@@ -1,263 +1,146 @@
-⚓ The Hungry Helm
+# The Hungry Helm
 
-A Campus Food Ordering & Management Platform
+> **An AI-powered campus food discovery, nutrition intelligence, and ordering platform for Bennett University**
 
-The Hungry Helm is a campus-focused food ordering platform designed to bring multiple college food outlets into one convenient interface. It aims to simplify menu discovery, cart management, order placement, and order-status visibility for students while providing an organized workflow for outlet staff.
+![Version](https://img.shields.io/badge/version-2.1.0-teal)
+![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![Tests](https://img.shields.io/badge/jest-18%2F18%20passing-success)
 
-Developed as a college project, The Hungry Helm combines frontend development, backend engineering, authentication, database integration, and Agile project management.
+---
 
-⸻
+## Product Overview
 
-📌 Project Overview
+**The Hungry Helm** transforms university food-court ordering into a fast, nutrition-aware, and transparent digital experience. Built for **Bennett University** (`@bennett.edu.in`), it unifies **11 campus outlets** and **97 curated menu items** with a conversational AI food assistant (**HELM AI**), a **Smart Meal Finder**, an **ML v2.0 Nutrition Intelligence microservice**, persistent single-outlet cart management, and a real-time **4-stage Staff Kitchen Display System (KDS)**.
 
-Students often need a convenient way to discover food options across campus outlets and manage their orders. The Hungry Helm explores how a centralized digital platform can improve this experience.
+### Problem Statement
 
-The project brings together:
+Campus dining typically suffers from peak-hour counter queues, zero remote visibility into outlet wait times, and complete opacity around calories, macronutrients, allergens, and value-for-money across stalls. The Hungry Helm solves this with grounded database retrieval, tamper-proof server-side order verification, and live kitchen tracking.
 
-* 🍔 Food Discovery — Browse campus food outlets and explore their menus.
-* 🏪 Multi-Outlet Support — Organize food offerings from different campus vendors.
-* 🛒 Cart Management — Add items and manage selections before checkout.
-* 🔐 Authentication — Explore student and outlet-staff authentication and role separation.
-* 📦 Order Management — Model the order lifecycle and status transitions.
-* 👨‍🍳 Kitchen Display System — Plan a staff-facing interface for managing incoming orders.
-* 🚢 Voyage-Inspired Interface — A distinctive nautical design identity inspired by a ship’s helm.
+---
 
-The implementation is evolving. Features should be considered complete only when verified against the current code and test results.
+## Core Features
 
-✨ Core Features
+### Campus Food Discovery & Ordering
+- **Campus Port Hub (11 Outlets):** Collision-free responsive grid covering *Infinity Kitchens*, *House of Chow*, *Southern Stories*, *Snapeats*, *Hotspot*, *THE MOMO BOX*, *B2B*, *Big Bear Bites*, *The Coffee Vault*, *Burritto Bros*, and *EggsPert* with live Open/Busy/Closed badges and search filtering.
+- **Persistent MongoDB Cart:** Synced to `User.cart` via `/api/cart` with cross-reload persistence, a Global Slide-Over Cart Drawer, a floating cart pill, and an HTTP `409` multi-outlet conflict confirmation guard.
+- **Tamper-Proof Checkout & Tracking:** Server-side order total recalculation from MongoDB menu prices, Cash at Counter and 12-digit UPI UTR verification, and live 4-stage order tracking (`incoming → preparing → ready → completed`).
 
-Student Experience
+### HELM AI & Smart Meal Finder
+- **Conversational Food Assistant (`HELM AI`):** Extracts natural-language constraints for taste (`spicy`, `crispy`, `sweet`), budget (`under ₹100`), calories (`below 500 kcal`), dietary rules (`vegetarian`, `vegan`, `egg`, `non_vegetarian`), allergens, serving scaling (`two servings`), and direct cart mutations (`Add two Paneer Momos to my cart`).
+- **Session Context Memory:** Retains `lastRecommendations`, `lastDiscussedDish`, and `pendingCartConflict` across turns to handle follow-ups like `"Which one is cheapest?"` or `"Anything cheaper?"`.
+- **Anti-Hallucination & Fallback Transparency:** Strictly grounded in MongoDB `Outlet` records—never invents dishes or prices. Automatically runs in **Deterministic Fallback Mode** (clearly disclosed in the UI) when no external LLM key is configured.
+- **Smart Meal Finder & 3-Dish Comparison:** Transparent `0–100` scoring across *High Protein*, *Lower Calorie*, *Balanced Meal*, and *Budget-Friendly* goals, plus side-by-side macro, price, and ingredient comparison for up to 3 dishes.
 
-* Browse available campus food outlets.
-* Explore outlet menus and food items.
-* Add items to a cart.
-* Manage cart selections and cross-outlet conflicts.
-* Initiate the order-checkout workflow.
-* View order status and order history where implemented.
+### Nutritional Intelligence & ML v2.0 Microservice
+- **Persistent Python ML Service (`127.0.0.1:5002`):** Serves scikit-learn / XGBoost models warmed on Express startup:
+  - **9-Class Nutritional Clustering (`RandomForestClassifier`):** Test accuracy `78.03%`, Macro F1 `0.6185`; emits `lowConfidenceWarning` whenever top probability `< 50%` so overlapping macro profiles are never misrepresented as dietary truth.
+  - **Calorie Estimation (`LinearRegression` vs. Atwater `4P+4C+9F`):** Test RMSE `9.5292`, R² `0.9948`, paired with a serving-size gram scaler (`10g–2000g`) and energy share breakdown.
+  - **KNN Cosine Similarity:** Retrieves top-4 external matches from `2,305` cleaned HF 5K Indian food records and `128` cooked Katori references (`home`, `restaurant`, `dhaba`).
 
-Outlet Staff Experience
+### Staff & Kitchen Management
+- **Role-Isolated Staff Portal:** Outlet-scoped JWT login (`outletId + staffId`), live Open/Closed port toggle, 4-stage KDS order board, live stock toggles, full menu & nutritional metadata editor, and daily revenue/top-dishes analytics.
 
-* Separate staff authentication and role-isolation workflows.
-* Planned kitchen-facing order management.
-* Order-status transition workflows.
-* Outlet-oriented management capabilities as the project develops.
+---
 
-Engineering Focus
+## Product Screenshots
 
-* Multi-outlet data modelling.
-* Authentication and authorization.
-* Database connectivity and fallback behavior.
-* Order-state management.
-* Integration testing and application hardening.
-* Cross-origin configuration and security headers.
+| Campus Port Hub (11 Outlets) | Smart Meal Finder |
+|---|---|
+| ![Campus Port Hub](evidence/overhaul_1440_outlets_hub.png) | ![Smart Meal Finder](evidence/final_smart_meal_finder.png) |
 
-Implementation note: These features represent the project’s development scope, not a guarantee that every feature is production-ready. Check the current code, configuration, and test results before relying on any feature.
+| ML Nutrition Intelligence & KNN | HELM AI Chatbot & Live Cart |
+|---|---|
+| ![ML Nutrition Intelligence](evidence/overhaul_1440_nutrition_ml.png) | ![HELM AI Chatbot](evidence/overhaul_1440_chatbot_cart.png) |
 
-⸻
+---
 
-🧰 Technology Stack
+## System Architecture & Technology Stack
 
-The project has used or explored the following technologies:
+```text
+┌───────────────────────────┐     REST + JWT      ┌──────────────────────────────────┐
+│  Vanilla JS SPA (:5500)   │ ◄─────────────────► │   Express.js REST API (:5001)    │
+│  Port Hub · HELM AI · KDS │                     │   Auth · Cart · Orders · AI/ML   │
+└───────────────────────────┘                     └───────────┬──────────────┬───────┘
+                                                              │ Mongoose     │ http.request
+                                                              ▼              ▼
+                                                  ┌──────────────────┐  ┌─────────────────────────┐
+                                                  │  MongoDB (:27017)│  │ Python ML Server (:5002)│
+                                                  │  Users (+cart),  │  │ RandomForest · LinearReg│
+                                                  │  Outlets, Orders │  │ KNN (HF 5K + Katori)    │
+                                                  └──────────────────┘  └─────────────────────────┘
+```
 
-Area	Technology
-Frontend	HTML, CSS, JavaScript
-Backend	Node.js and Express
-Database	MongoDB integration and development fallback mechanisms
-Authentication	JWT-based authentication workflows
-Password Security	bcrypt-based password hashing
-API Configuration	Environment variables and CORS
-Security	Helmet and application security hardening
-Testing	Automated and end-to-end testing workflows
-Version Control	Git and GitHub
-Agile Management	Jira
+- **Frontend:** HTML5, CSS3 (Grid/Flexbox), Vanilla ES6 JavaScript
+- **Backend:** Node.js (≥ 18), Express.js, Mongoose ODM, `mongodb-memory-server` (automatic offline fallback)
+- **ML Service:** Python 3.11+, scikit-learn, XGBoost, joblib, NumPy, Pandas
+- **Security:** `helmet`, `cors`, `express-rate-limit`, `express-mongo-sanitize`, `xss-clean`, `bcryptjs`, `jsonwebtoken`
+- **Testing:** Jest, Supertest, Playwright
 
-The exact dependencies and configuration should be confirmed from the repository’s current package.json files and source code.
+---
 
-⸻
+## Repository Structure
 
-🏗️ Project Structure
-
-The repository contains the Hungry Helm application and supporting project artifacts.
-
-A typical structure may include:
-
-THE-HUNGRY-HELM-COLLEGE-BASED-/
-├── README.md
-├── hungryhelmtry1.html
+```text
+Hungry Helm/
+├── frontend/                  # Responsive SPA (index.html, script.js, styles.css)
 ├── backend/
-│   ├── .env.example
-│   └── ...
-├── docs/
-│   └── ...
-└── ...
+│   ├── config/                # DB connector, core seed & 6-outlet expansion seed
+│   ├── controllers/           # Auth, Outlet, Order, Payment, Analytics controllers
+│   ├── middleware/            # JWT RBAC & error handler
+│   ├── models/                # User (+cart), Outlet (+menu), Order, Payment schemas
+│   ├── routes/                # /api/{auth,outlets,cart,orders,payment,ai,ml,analytics}
+│   ├── services/              # AI engines (conversationManager, recommendationEngine) & mlService
+│   └── tests/                 # Jest + Supertest integration suites
+├── ml/
+│   ├── src/                   # Data prep, training, evaluation & persistent ml_server.py
+│   ├── data/                  # Cleaned HF 5K (2,305), Katori (128) & metadata
+│   ├── artifacts/             # Trained .joblib models & metadata JSON
+│   └── reports/               # Confusion matrix & regression evaluation plots
+├── reports/                   # Engineering Audit, ML Model Card, Dataset Provenance, Test Results
+├── evidence/                  # Product screenshots
+├── .env.example               # Sanitized environment template
+└── README.md
+```
 
-The actual repository may contain additional files and directories. Refer to the current source tree for the authoritative structure.
+---
 
-⸻
+## Getting Started
 
-🚀 Getting Started
+### 1. Environment Configuration
+```bash
+cp backend/.env.example backend/.env
+```
+Configure `backend/.env`:
+- `PORT=5001` *(avoids macOS AirPlay Receiver on port 5000)*
+- `MONGO_URI` *(optional — omit or leave blank to auto-boot `mongodb-memory-server` with seeded outlets & accounts)*
+- `JWT_SECRET` *(minimum 32 random characters)*
+- **AI Provider (Optional):** Set `AI_PROVIDER` (`fallback`, `openai`, `anthropic`, `gemini`, or `ollama`) and `AI_API_KEY`. Defaults to `fallback` (database & ML grounded).
 
-Prerequisites
-
-Install the tools required by the current application:
-
-* Git
-* Node.js and npm
-* MongoDB, if required by the selected database configuration
-
-1. Clone the Repository
-
-git clone https://github.com/Priikshit777/THE-HUNGRY-HELM-COLLEGE-BASED-.git
-cd THE-HUNGRY-HELM-COLLEGE-BASED-
-
-2. Inspect the Project
-
-Review the repository structure and available scripts before starting the application.
-
-git status
-find . -maxdepth 2 -type f
-
-Check the root and backend package.json files, if present, to identify the correct installation and startup commands.
-
-3. Install Dependencies
-
-Install dependencies in the directory containing the relevant package.json.
-
-For a Node.js project:
-
+### 2. Install & Run Backend
+```bash
+cd backend
 npm install
+npm run dev
+```
 
-If the backend has its own package.json, install its dependencies from the backend directory as well.
+### 3. Run Frontend
+```bash
+python3 -m http.server 5500 --directory frontend
+```
+Open `http://localhost:5500` in your browser.
+- **Demo Student:** `prikshit@bennett.edu.in` / `password`
+- **Demo Staff (THE MOMO BOX):** Outlet `THE MOMO BOX`, Staff ID `MB-STAFF-001` / `staff123`
 
-4. Configure Environment Variables
+### 4. Run Tests
+```bash
+cd backend
+npx jest tests/overhaul-ml-cart-chat.test.js tests/ml-and-outlets.test.js tests/smart-meal-intelligence.test.js --runInBand --forceExit
+```
 
-If the backend uses environment variables, inspect backend/.env.example and create a local .env file containing the configuration required by the application.
+---
 
-Never commit real secrets, database credentials, signing keys, API tokens, or production environment files.
-
-5. Run the Application
-
-Use the scripts defined in the relevant package.json files.
-
-For example, if the backend defines a start script:
-
-npm start
-
-The actual startup command and port depend on the current project configuration. Check the source code and scripts rather than assuming a fixed port.
-
-⸻
-
-🗺️ Agile Development Plan
-
-The project is organized in Jira under the THH board.
-
-The current plan contains four sprints:
-
-Sprint	Focus	Planned Work
-Sprint 1 — Foundation	Architecture and authentication	Multi-outlet data model, database connectivity, student authentication, staff credential verification
-Sprint 2 — Ordering	Food discovery and checkout	Outlet discovery, menu browsing, cart management, checkout
-Sprint 3 — KDS & Status	Order operations	Kitchen display, order-state transitions, student order-status views
-Sprint 4 — Hardening	Reliability and security	Port configuration, integration tests, CORS configuration, Helmet and security audit
-
-Sprint assignments and issue statuses can change. Consult Jira for the latest project state.
-
-Jira project: The Hungry Helm
-Board: THH board
-
-⸻
-
-🔒 Security Considerations
-
-Security is an important development focus.
-
-Areas addressed or planned for verification include:
-
-* Secure password storage.
-* Authentication and role-based authorization.
-* Protection against unauthorized staff access.
-* Safe handling of environment variables and secrets.
-* CORS configuration.
-* Security headers.
-* Input validation and server-side checkout verification.
-* Automated integration and security testing.
-
-Security-related issue titles do not, by themselves, prove that a control is implemented or effective. Verify each control through code review and appropriate tests.
-
-⸻
-
-🧪 Testing
-
-Testing is part of the ongoing development process.
-
-Relevant validation areas include:
-
-* Authentication and authorization behavior.
-* Outlet and menu data handling.
-* Cart consistency.
-* Checkout validation.
-* Order-state transitions.
-* Database connection behavior.
-* API integration.
-* Error handling and configuration.
-* End-to-end user workflows.
-
-Only report a test as passing when it has actually been executed and its result recorded.
-
-⸻
-
-⚠️ Current Status and Limitations
-
-The Hungry Helm is an evolving college project and should not automatically be treated as a production-ready food ordering service.
-
-Before deployment, verify:
-
-* Whether database persistence is configured and working.
-* Whether authentication and role checks are enforced server-side.
-* Whether checkout and order creation are fully implemented.
-* Whether payment processing is real or simulated.
-* Whether order updates work across separate users and sessions.
-* Whether automated tests pass.
-* Whether production configuration and security controls are complete.
-
-Some workflows may remain prototypes or planned features. Their status should be documented accurately.
-
-⸻
-
-🔮 Future Improvements
-
-Potential future improvements include:
-
-* Reliable persistent storage for orders and cart-related data.
-* Complete student and staff account workflows.
-* Stronger server-side validation and authorization.
-* A fully integrated kitchen display system.
-* Reliable order-status updates.
-* Real payment-gateway integration, if required.
-* Improved accessibility and responsive design.
-* Expanded automated test coverage.
-* Deployment monitoring and operational logging.
-
-⸻
-
-👨‍💻 Project Information
-
-Field	Details
-Project Name	The Hungry Helm
-Project Type	Campus Food Ordering Platform
-Development Approach	Agile / Iterative Development
-Project Management	Jira
-Version Control	Git and GitHub
-Contributor	Prikshit Sharma
-Repository	THE-HUNGRY-HELM-COLLEGE-BASED-
-
-This project is being developed as part of academic work and iterative software experimentation.
-
-⸻
-
-📄 License
-
-No open-source license is specified here. Unless a license is added to the repository, reuse and redistribution remain subject to the applicable copyright rules.
-
-⸻
-
-Built with ⚓ ambition, iterative development, and a focus on improving the campus food ordering experience.
+## Known Limitations
+- **Estimated Nutrition Basis:** All 97 campus menu items carry `nutritionConfidence: 'Estimated'` (computed from documented recipe assumptions) rather than laboratory calorimetry (`Verified`).
+- **AI Fallback Mode:** Without an external LLM API key configured, HELM AI runs in Deterministic Fallback Mode (transparently indicated in the chat UI).
+- **Payment Scope:** Cash at Counter and 12-digit UPI UTR confirmation are implemented end-to-end; automated Razorpay gateway fields in `Payment.js` are a schema scaffold only.
