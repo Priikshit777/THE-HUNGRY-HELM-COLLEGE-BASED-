@@ -1,0 +1,6 @@
+{
+  "model_version": "v2.0",
+  "hf_knn_records": 2305,
+  "katori_knn_records": 128,
+  "metric": "cosine similarity over StandardScaler normalized per-100g nutrition vectors"
+}

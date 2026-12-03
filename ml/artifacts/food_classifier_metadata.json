@@ -1,0 +1,577 @@
+{
+  "model_version": "v2.0",
+  "task": "Food Category Classification (Macro-Based Nutritional Grouping)",
+  "suitability_note": "Predicts 9 broad nutritional categories solely from 5 per-100g macro features. Macro features alone cannot distinguish vegetarian vs non-vegetarian dishes with overlapping macronutrient ratios (e.g., Paneer Momos overlaps with savory non-veg dishes).",
+  "dataset": "indian_foods_5k_clean_v1.csv (thebarbellcrew/indian-food-nutrition-5k)",
+  "dataset_version": "v1.0",
+  "random_state": 42,
+  "class_imbalance": {
+    "non-veg": 952,
+    "dal": 343,
+    "dairy": 338,
+    "grains": 286,
+    "curry": 185,
+    "snacks": 93,
+    "fruits": 91,
+    "drinks": 10,
+    "desserts": 7
+  },
+  "split_sizes": {
+    "train": 1613,
+    "validation": 346,
+    "test": 346,
+    "total": 2305
+  },
+  "features": [
+    "calories_kcal_per_100g",
+    "protein_g_per_100g",
+    "carbs_g_per_100g",
+    "fat_g_per_100g",
+    "fiber_g_per_100g"
+  ],
+  "target": "category",
+  "classes": [
+    "curry",
+    "dairy",
+    "dal",
+    "desserts",
+    "drinks",
+    "fruits",
+    "grains",
+    "non-veg",
+    "snacks"
+  ],
+  "selection_criterion": "Validation Macro F1",
+  "best_model": "RandomForestClassifier",
+  "all_model_results": {
+    "RandomForestClassifier": {
+      "validation": {
+        "accuracy": 0.7312,
+        "precision_macro": 0.5547,
+        "recall_macro": 0.6512,
+        "macro_f1": 0.588,
+        "weighted_f1": 0.7369,
+        "log_loss": 1.0159,
+        "per_class": {
+          "curry": {
+            "precision": 0.6471,
+            "recall": 0.7857,
+            "f1": 0.7097,
+            "support": 28
+          },
+          "dairy": {
+            "precision": 0.6176,
+            "recall": 0.8235,
+            "f1": 0.7059,
+            "support": 51
+          },
+          "dal": {
+            "precision": 0.7391,
+            "recall": 0.6538,
+            "f1": 0.6939,
+            "support": 52
+          },
+          "desserts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "drinks": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "support": 1
+          },
+          "fruits": {
+            "precision": 0.3333,
+            "recall": 0.4615,
+            "f1": 0.3871,
+            "support": 13
+          },
+          "grains": {
+            "precision": 0.7347,
+            "recall": 0.8372,
+            "f1": 0.7826,
+            "support": 43
+          },
+          "non-veg": {
+            "precision": 0.9204,
+            "recall": 0.7273,
+            "f1": 0.8125,
+            "support": 143
+          },
+          "snacks": {
+            "precision": 0.5,
+            "recall": 0.5714,
+            "f1": 0.5333,
+            "support": 14
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.7803,
+        "precision_macro": 0.6055,
+        "recall_macro": 0.6424,
+        "macro_f1": 0.6185,
+        "weighted_f1": 0.7881,
+        "log_loss": 1.2177,
+        "per_class": {
+          "curry": {
+            "precision": 0.6667,
+            "recall": 0.8571,
+            "f1": 0.75,
+            "support": 28
+          },
+          "dairy": {
+            "precision": 0.75,
+            "recall": 0.72,
+            "f1": 0.7347,
+            "support": 50
+          },
+          "dal": {
+            "precision": 0.7778,
+            "recall": 0.8235,
+            "f1": 0.8,
+            "support": 51
+          },
+          "desserts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "drinks": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          },
+          "fruits": {
+            "precision": 0.3333,
+            "recall": 0.5714,
+            "f1": 0.4211,
+            "support": 14
+          },
+          "grains": {
+            "precision": 0.7727,
+            "recall": 0.7907,
+            "f1": 0.7816,
+            "support": 43
+          },
+          "non-veg": {
+            "precision": 0.935,
+            "recall": 0.8042,
+            "f1": 0.8647,
+            "support": 143
+          },
+          "snacks": {
+            "precision": 0.7143,
+            "recall": 0.7143,
+            "f1": 0.7143,
+            "support": 14
+          }
+        }
+      }
+    },
+    "XGBoostClassifier": {
+      "validation": {
+        "accuracy": 0.7341,
+        "precision_macro": 0.5003,
+        "recall_macro": 0.4889,
+        "macro_f1": 0.4937,
+        "weighted_f1": 0.7292,
+        "log_loss": 0.8316,
+        "per_class": {
+          "curry": {
+            "precision": 0.7037,
+            "recall": 0.6786,
+            "f1": 0.6909,
+            "support": 28
+          },
+          "dairy": {
+            "precision": 0.5926,
+            "recall": 0.6275,
+            "f1": 0.6095,
+            "support": 51
+          },
+          "dal": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 52
+          },
+          "desserts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "drinks": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "fruits": {
+            "precision": 0.3,
+            "recall": 0.2308,
+            "f1": 0.2609,
+            "support": 13
+          },
+          "grains": {
+            "precision": 0.75,
+            "recall": 0.7674,
+            "f1": 0.7586,
+            "support": 43
+          },
+          "non-veg": {
+            "precision": 0.8231,
+            "recall": 0.8462,
+            "f1": 0.8345,
+            "support": 143
+          },
+          "snacks": {
+            "precision": 0.5833,
+            "recall": 0.5,
+            "f1": 0.5385,
+            "support": 14
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.8092,
+        "precision_macro": 0.6379,
+        "recall_macro": 0.6312,
+        "macro_f1": 0.6334,
+        "weighted_f1": 0.8079,
+        "log_loss": 0.7064,
+        "per_class": {
+          "curry": {
+            "precision": 0.75,
+            "recall": 0.8571,
+            "f1": 0.8,
+            "support": 28
+          },
+          "dairy": {
+            "precision": 0.7609,
+            "recall": 0.7,
+            "f1": 0.7292,
+            "support": 50
+          },
+          "dal": {
+            "precision": 0.7593,
+            "recall": 0.8039,
+            "f1": 0.781,
+            "support": 51
+          },
+          "desserts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "drinks": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          },
+          "fruits": {
+            "precision": 0.6667,
+            "recall": 0.5714,
+            "f1": 0.6154,
+            "support": 14
+          },
+          "grains": {
+            "precision": 0.7857,
+            "recall": 0.7674,
+            "f1": 0.7765,
+            "support": 43
+          },
+          "non-veg": {
+            "precision": 0.9028,
+            "recall": 0.9091,
+            "f1": 0.9059,
+            "support": 143
+          },
+          "snacks": {
+            "precision": 0.6154,
+            "recall": 0.5714,
+            "f1": 0.5926,
+            "support": 14
+          }
+        }
+      }
+    },
+    "LogisticRegression": {
+      "validation": {
+        "accuracy": 0.5145,
+        "precision_macro": 0.4327,
+        "recall_macro": 0.5448,
+        "macro_f1": 0.4378,
+        "weighted_f1": 0.5447,
+        "log_loss": 1.3561,
+        "per_class": {
+          "curry": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 28
+          },
+          "dairy": {
+            "precision": 0.375,
+            "recall": 0.2941,
+            "f1": 0.3297,
+            "support": 51
+          },
+          "dal": {
+            "precision": 0.66,
+            "recall": 0.6346,
+            "f1": 0.6471,
+            "support": 52
+          },
+          "desserts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "drinks": {
+            "precision": 0.1667,
+            "recall": 1.0,
+            "f1": 0.2857,
+            "support": 1
+          },
+          "fruits": {
+            "precision": 0.1296,
+            "recall": 0.5385,
+            "f1": 0.209,
+            "support": 13
+          },
+          "grains": {
+            "precision": 0.7073,
+            "recall": 0.6744,
+            "f1": 0.6905,
+            "support": 43
+          },
+          "non-veg": {
+            "precision": 0.7083,
+            "recall": 0.4755,
+            "f1": 0.569,
+            "support": 143
+          },
+          "snacks": {
+            "precision": 0.6471,
+            "recall": 0.7857,
+            "f1": 0.7097,
+            "support": 14
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.4653,
+        "precision_macro": 0.41,
+        "recall_macro": 0.5295,
+        "macro_f1": 0.3738,
+        "weighted_f1": 0.5042,
+        "log_loss": 1.5163,
+        "per_class": {
+          "curry": {
+            "precision": 0.2647,
+            "recall": 0.3214,
+            "f1": 0.2903,
+            "support": 28
+          },
+          "dairy": {
+            "precision": 0.4375,
+            "recall": 0.14,
+            "f1": 0.2121,
+            "support": 50
+          },
+          "dal": {
+            "precision": 0.7407,
+            "recall": 0.3922,
+            "f1": 0.5128,
+            "support": 51
+          },
+          "desserts": {
+            "precision": 0.04,
+            "recall": 1.0,
+            "f1": 0.0769,
+            "support": 1
+          },
+          "drinks": {
+            "precision": 0.0714,
+            "recall": 0.5,
+            "f1": 0.125,
+            "support": 2
+          },
+          "fruits": {
+            "precision": 0.0938,
+            "recall": 0.4286,
+            "f1": 0.1538,
+            "support": 14
+          },
+          "grains": {
+            "precision": 0.6957,
+            "recall": 0.7442,
+            "f1": 0.7191,
+            "support": 43
+          },
+          "non-veg": {
+            "precision": 0.7212,
+            "recall": 0.5245,
+            "f1": 0.6073,
+            "support": 143
+          },
+          "snacks": {
+            "precision": 0.625,
+            "recall": 0.7143,
+            "f1": 0.6667,
+            "support": 14
+          }
+        }
+      }
+    }
+  },
+  "best_model_test_confusion_matrix": [
+    [
+      24,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      3,
+      36,
+      1,
+      0,
+      1,
+      0,
+      4,
+      4,
+      1
+    ],
+    [
+      5,
+      2,
+      42,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      8,
+      1,
+      3,
+      0
+    ],
+    [
+      0,
+      3,
+      3,
+      1,
+      0,
+      0,
+      34,
+      1,
+      1
+    ],
+    [
+      4,
+      4,
+      4,
+      0,
+      0,
+      15,
+      1,
+      115,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      1,
+      0,
+      10
+    ]
+  ],
+  "paneer_momos_diagnostic": {
+    "per_100g_input": {
+      "calories_kcal_per_100g": 178.94736842105263,
+      "protein_g_per_100g": 7.368421052631579,
+      "carbs_g_per_100g": 22.105263157894736,
+      "fat_g_per_100g": 6.315789473684211,
+      "fiber_g_per_100g": 1.5789473684210527
+    },
+    "predicted_category": "non-veg",
+    "top_probabilities": [
+      {
+        "category": "non-veg",
+        "probability": 0.32
+      },
+      {
+        "category": "dairy",
+        "probability": 0.195
+      },
+      {
+        "category": "dal",
+        "probability": 0.19
+      },
+      {
+        "category": "grains",
+        "probability": 0.13
+      },
+      {
+        "category": "snacks",
+        "probability": 0.12
+      }
+    ],
+    "explanation": "RandomForestClassifier outputs only 32.0% probability for non-veg vs 19.5% dairy / 19.0% dal because non-veg comprises 41.3% of the dataset and shares ~7g protein, ~22g carbs, ~6g fat per 100g profiles with stuffed snacks. No silent override applied."
+  },
+  "artifacts": {
+    "model_path": "ml/artifacts/food_classifier_best.joblib",
+    "label_encoder_path": "ml/artifacts/food_classifier_label_encoder.joblib",
+    "confusion_matrix_plot": "ml/reports/food_classifier_confusion_matrix.png"
+  }
+}

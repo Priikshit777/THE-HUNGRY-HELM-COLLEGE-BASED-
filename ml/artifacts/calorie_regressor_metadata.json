@@ -1,0 +1,140 @@
+{
+  "model_version": "v2.0",
+  "task": "Calorie Regression (kcal per 100g)",
+  "note": "Macronutrient-based calorie estimation is governed by known Atwater energy relationships (4 kcal/g protein & carbs, 9 kcal/g fat). LinearRegression empirically recovers these weights with a small negative adjustment for dietary fibre and serves as a supervised regression verification rather than a novel discovery.",
+  "dataset": "indian_foods_5k_clean_v1.csv (thebarbellcrew/indian-food-nutrition-5k)",
+  "dataset_version": "v1.0",
+  "random_state": 42,
+  "split_sizes": {
+    "train": 1613,
+    "validation": 346,
+    "test": 346,
+    "total": 2305
+  },
+  "features": [
+    "protein_g_per_100g",
+    "carbs_g_per_100g",
+    "fat_g_per_100g",
+    "fiber_g_per_100g"
+  ],
+  "target": "calories_kcal_per_100g",
+  "selection_criterion": "Lowest Validation RMSE among trained ML models (benchmarked against Atwater baseline)",
+  "best_model": "LinearRegression",
+  "linear_regression_learned_coefficients": {
+    "protein_coef": 4.0316,
+    "carbs_coef": 3.9071,
+    "fat_coef": 8.6127,
+    "fiber_coef": -0.7277,
+    "intercept": 6.7397
+  },
+  "all_model_results": {
+    "AtwaterFormulaBaseline (4P+4C+9F)": {
+      "validation": {
+        "mae": 6.1182,
+        "rmse": 11.1809,
+        "r2": 0.9919,
+        "residuals": {
+          "mean": -1.6552,
+          "std": 11.0577,
+          "median": 0.3,
+          "p95_abs": 25.3,
+          "max_abs": 60.2
+        }
+      },
+      "test": {
+        "mae": 5.8924,
+        "rmse": 10.7526,
+        "r2": 0.9933,
+        "residuals": {
+          "mean": -1.7161,
+          "std": 10.6148,
+          "median": 0.1,
+          "p95_abs": 23.075,
+          "max_abs": 60.7
+        }
+      }
+    },
+    "LinearRegression": {
+      "validation": {
+        "mae": 5.9298,
+        "rmse": 8.9752,
+        "r2": 0.9948,
+        "residuals": {
+          "mean": -0.017,
+          "std": 8.9752,
+          "median": 0.8704,
+          "p95_abs": 21.5951,
+          "max_abs": 41.8645
+        }
+      },
+      "test": {
+        "mae": 6.2292,
+        "rmse": 9.5292,
+        "r2": 0.9948,
+        "residuals": {
+          "mean": 0.1679,
+          "std": 9.5277,
+          "median": 0.4205,
+          "p95_abs": 17.5771,
+          "max_abs": 56.6342
+        }
+      }
+    },
+    "RandomForestRegressor": {
+      "validation": {
+        "mae": 7.7027,
+        "rmse": 12.9545,
+        "r2": 0.9891,
+        "residuals": {
+          "mean": 0.8672,
+          "std": 12.9254,
+          "median": 0.0075,
+          "p95_abs": 25.5033,
+          "max_abs": 87.115
+        }
+      },
+      "test": {
+        "mae": 7.2973,
+        "rmse": 10.9653,
+        "r2": 0.9931,
+        "residuals": {
+          "mean": -0.2834,
+          "std": 10.9616,
+          "median": 0.085,
+          "p95_abs": 22.4025,
+          "max_abs": 69.8704
+        }
+      }
+    },
+    "XGBoostRegressor": {
+      "validation": {
+        "mae": 7.5938,
+        "rmse": 12.1694,
+        "r2": 0.9904,
+        "residuals": {
+          "mean": 0.0204,
+          "std": 12.1694,
+          "median": -0.0391,
+          "p95_abs": 22.9763,
+          "max_abs": 70.998
+        }
+      },
+      "test": {
+        "mae": 6.6819,
+        "rmse": 11.3143,
+        "r2": 0.9926,
+        "residuals": {
+          "mean": 0.329,
+          "std": 11.3095,
+          "median": -0.3102,
+          "p95_abs": 21.7827,
+          "max_abs": 93.2007
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "model_path": "ml/artifacts/calorie_regressor_best.joblib",
+    "actual_vs_predicted_plot": "ml/reports/calorie_regressor_actual_vs_predicted.png"
+  }
+}

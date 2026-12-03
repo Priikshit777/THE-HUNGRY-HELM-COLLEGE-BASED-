@@ -1,12 +1,13 @@
 const Order  = require('../models/Order');
 const Outlet = require('../models/Outlet');
+const { clearUserCart } = require('../services/cartService');
 
 // ── POST /api/orders  ─────────────────────────── student places order
 // Called from confirmOrder() in script.js after payment checkout
 exports.create = async (req, res, next) => {
   try {
     const { outletId, items } = req.body;
-    // items: [{ itemId (mongo _id), itemCode, qty }]
+    // items: [{ itemId (mongo _id OR itemCode), qty }]
     if (!outletId || !items?.length)
       return res.status(400).json({ success: false, message: 'outletId and items are required' });
 
@@ -18,11 +19,13 @@ exports.create = async (req, res, next) => {
     // Build order items from DB — never trust prices from client
     let total = 0;
     const orderItems = items.map(({ itemId, qty = 1 }) => {
-      const mi = outlet.menu.id(itemId);
+      const ref = String(itemId || '').trim();
+      const mi = outlet.menu.id(ref) || outlet.menu.find(m => m.itemCode && m.itemCode === ref);
       if (!mi) throw Object.assign(new Error(`Item ${itemId} not found`), { statusCode: 400 });
       if (!mi.inStock) throw Object.assign(new Error(`${mi.name} is out of stock`), { statusCode: 400 });
-      total += mi.price * qty;
-      return { menuItemId: mi._id, itemCode: mi.itemCode, name: mi.name, price: mi.price, qty, isVeg: mi.isVeg };
+      const safeQty = Math.max(1, Math.min(20, parseInt(qty, 10) || 1));
+      total += mi.price * safeQty;
+      return { menuItemId: mi._id, itemCode: mi.itemCode, name: mi.name, price: mi.price, qty: safeQty, isVeg: mi.isVeg };
     });
 
     const order = await Order.create({
@@ -35,6 +38,9 @@ exports.create = async (req, res, next) => {
       total,
       timeline:     [{ status: 'incoming', by: req.user._id }]
     });
+
+    // Clear persisted backend cart once order is created
+    await clearUserCart(req.user._id).catch(() => {});
 
     res.status(201).json({ success: true, order });
   } catch (err) { next(err); }

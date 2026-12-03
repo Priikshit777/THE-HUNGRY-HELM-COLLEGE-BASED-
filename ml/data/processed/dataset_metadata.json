@@ -1,0 +1,106 @@
+{
+  "dataset_version": "v1.0",
+  "datasets": {
+    "indian_foods_5k": {
+      "dataset_name": "5000 Indian Foods Nutrition Dataset (thebarbellcrew/indian-food-nutrition-5k)",
+      "publisher": "Surya Challa / TheBarbellCrew",
+      "version": "v1 (cleaned)",
+      "license": "MIT",
+      "source_url": "https://huggingface.co/datasets/thebarbellcrew/indian-food-nutrition-5k",
+      "raw_file": "ml/data/raw/indian_foods_5000.json",
+      "processed_file": "ml/data/processed/indian_foods_5k_clean_v1.csv",
+      "raw_records": 5020,
+      "missing_values_raw": {
+        "calories_kcal_per_100g": 0,
+        "protein_g_per_100g": 0,
+        "carbs_g_per_100g": 0,
+        "fat_g_per_100g": 0,
+        "fiber_g_per_100g": 2851
+      },
+      "invalid_records_removed": 0,
+      "name_duplicates_removed": 2496,
+      "macro_duplicates_removed": 219,
+      "cleaned_records": 2305,
+      "category_distribution": {
+        "non-veg": 952,
+        "dal": 343,
+        "dairy": 338,
+        "grains": 286,
+        "curry": 185,
+        "snacks": 93,
+        "fruits": 91,
+        "drinks": 10,
+        "desserts": 7
+      },
+      "diet_distribution": {
+        "veg": 1347,
+        "non-veg": 958
+      },
+      "units": "per 100g (kcal, g)"
+    },
+    "katori_cooked": {
+      "dataset_name": "Katori Indian Food Nutrition Dataset",
+      "publisher": "Katori (getkatori.com)",
+      "version": "2026-11-17 (v1 cleaned)",
+      "license": "CC BY 4.0",
+      "source_url": "https://getkatori.com/data",
+      "raw_file": "ml/data/raw/katori-indian-food-dataset.csv",
+      "processed_file": "ml/data/processed/katori_cooked_clean_v1.csv",
+      "raw_records": 128,
+      "unique_dishes": 63,
+      "preparations": {
+        "home": 63,
+        "restaurant": 56,
+        "dhaba": 9
+      },
+      "families": {
+        "Breads": 23,
+        "Paneer": 16,
+        "Chicken": 16,
+        "Dal": 15,
+        "Sweets": 14,
+        "Biryani": 12,
+        "South Indian": 11,
+        "Chole and beans": 7,
+        "Snacks": 7,
+        "Rice": 5,
+        "Drinks": 2
+      },
+      "missing_per_100g_raw": {
+        "kcal_per_100g": 0,
+        "protein_g_per_100g": 0,
+        "carbs_g_per_100g": 0,
+        "fat_g_per_100g": 0
+      },
+      "cleaned_records": 128,
+      "overlapping_dish_names_with_hf5k_count": 25,
+      "overlapping_dish_names_sample": [
+        "aloo paratha",
+        "butter chicken",
+        "chicken biryani",
+        "chicken curry",
+        "chicken tikka",
+        "dal makhani",
+        "egg biryani",
+        "gobi paratha",
+        "gulab jamun",
+        "idli",
+        "kadai paneer",
+        "mango lassi",
+        "masala dosa",
+        "masoor dal",
+        "matar paneer"
+      ],
+      "note": "Kept separate from HF 5K because Katori models cooked home/restaurant/dhaba variants with USDA FDC references and has no fiber column."
+    },
+    "nin_ifct_2017": {
+      "dataset_name": "Indian Food Composition Tables (IFCT 2017)",
+      "publisher": "ICMR - National Institute of Nutrition (NIN), Hyderabad",
+      "source_url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf",
+      "raw_file": "ml/data/raw/IFCT2017_16122024.pdf",
+      "downloaded": true,
+      "file_size_bytes": 10711040,
+      "purpose": "Authoritative Indian raw/ingredient food composition reference for menu nutrition estimation."
+    }
+  }
+}

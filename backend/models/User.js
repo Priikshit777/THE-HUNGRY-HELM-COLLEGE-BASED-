@@ -18,9 +18,23 @@ const userSchema = new mongoose.Schema({
   enrollmentNo: { type: String, trim: true, default: null },
   phone:        { type: String, trim: true, default: null },
 
-  // Staff — matches outlet IDs in the UI: 'ik','hc','ss','sn','hs'
+  // Staff — matches outlet IDs in the UI
   outletId:     { type: String, default: null },
   staffId:      { type: String, trim: true, default: null }, // e.g. IK-STAFF-001
+
+  // Persisted Student Cart (single-outlet per checkout)
+  cart: {
+    outletId:   { type: String, default: null },
+    outletName: { type: String, default: null },
+    items: [{
+      menuItemId: { type: mongoose.Schema.Types.ObjectId },
+      itemCode:   { type: String, default: null },
+      name:       { type: String, required: true },
+      price:      { type: Number, required: true, min: 0 },
+      qty:        { type: Number, required: true, min: 1 },
+      isVeg:      { type: Boolean, default: true }
+    }]
+  },
 
   isActive:     { type: Boolean, default: true }
 }, { timestamps: true });
